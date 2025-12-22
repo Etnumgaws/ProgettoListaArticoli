@@ -1,0 +1,64 @@
+package main;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
+
+/**
+ * Definisce la clsse che si occupa della gestione delle ListaDiArticoli.
+ * Ha una map statica che associa il nome della lista al riferimento del
+ * suo oggetto, una lista di categorie e una lista di articoli.
+ * Permette la creazione di nuove liste, categorie e articoli e la loro
+ * eliminazione
+ * 
+ * @author Robert Andrei Munteanu
+ */
+public class GestioneListe {
+
+	private static Map<String, ListaDiArticoli> listeArticoli =
+			new HashMap<String, ListaDiArticoli>(); 
+	private static List<String> categorie = new ArrayList<String>();
+	private static List<Articolo> articoli = new ArrayList<Articolo>();
+	
+	/**
+	 * Impedisce l'istanziazione dato che la classe e' composta di
+	 * elementi statici
+	 */
+	private GestioneListe() {}
+	
+	/**
+	 * Crea una nuova lista e la aggiunge alla mappa nome-riferimento
+	 * 
+	 * @param nome Nome della lista
+	 */
+	public static void creaLista(String nome) {
+		ListaDiArticoli l = new ListaDiArticoli(nome);
+		listeArticoli.put(nome, l);
+	}
+	
+	public static void creaLista() {
+		ListaDiArticoli l = new ListaDiArticoli();
+		listeArticoli.put(l.getNome(), l);
+	}
+	
+	public static void eliminaLista(String nome) {
+		listeArticoli.remove(nome);
+	}
+	
+	public static void creaArticolo(Articolo a) {
+		articoli.add(a);
+	}
+	
+	public static void rimuoviArticolo(Articolo a) {
+		articoli.remove(a);
+	}
+	
+	public static void creaCategoria(String cat) {
+		categorie.add(cat);
+	}
+	
+	public static void rimuoviCategoria(String cat) {
+		categorie.remove(cat);
+	}
+}
