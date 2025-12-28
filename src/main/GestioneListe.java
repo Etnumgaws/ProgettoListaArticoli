@@ -46,8 +46,12 @@ public class GestioneListe {
 		listeArticoli.remove(nome);
 	}
 	
+	//TODO: valutare se ritornare un int per gestire i vari casi
 	public static void creaArticolo(Articolo a) {
-		articoli.add(a);
+		if(!categorie.contains(a.getCategoria()))
+			categorie.add(a.getCategoria());
+		if(!articoli.contains(a))
+			articoli.add(a);
 	}
 	
 	public static void rimuoviArticolo(Articolo a) {
@@ -60,5 +64,13 @@ public class GestioneListe {
 	
 	public static void rimuoviCategoria(String cat) {
 		categorie.remove(cat);
+	}
+	
+	public static List<String> getCategorie() {
+		return categorie;
+	}
+	
+	public static List<Articolo> getArticoli() {
+		return articoli;
 	}
 }

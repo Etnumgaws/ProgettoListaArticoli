@@ -1,6 +1,7 @@
 package main;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -11,7 +12,7 @@ import java.util.List;
  * 
  * @author Robert Andrei Munteanu
  */
-public class ListaDiArticoli { //TODO:implements Iterable setter/getter, toString e equals
+public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter, toString e equals
 	//TODO: scrivere javadoc metodi mancanti
 	private static int numeroListeDefault = 1;
 	
@@ -64,7 +65,68 @@ public class ListaDiArticoli { //TODO:implements Iterable setter/getter, toStrin
 		return 1;
 	}
 	
+	public int svuotaEliminati() {
+		listaCancellati.clear();
+		return 1;
+	}
+	
+	
 	public String getNome() {
 		return nome;
+	}
+	
+	
+	//TODO: valutare se usare un iterator solo per listaSpesa e un altro completo
+	// (lista spesa e' quello che implementa iterator()
+	// l altro viene usato privatamente in cercaArticolo
+	private class ListaIterator implements Iterator<Articolo>{
+		
+		private Iterator<Articolo> itSpesa = listaSpesa.iterator();
+		private Iterator<Articolo> itCancellati = listaCancellati.iterator();
+		
+// inizialmente avevo usato questa versione ma creava una copia non
+// necessaria delle liste
+		
+//		private ArrayList<Articolo> listaTotale = new ArrayList<Articolo>();
+//		
+//		{
+//			listaTotale.addAll(listaSpesa);
+//			listaTotale.addAll(listaCancellati);
+//		}
+		
+		
+		@Override
+		public boolean hasNext() {
+			return itSpesa.hasNext() || itCancellati.hasNext();
+		}
+		
+		public Articolo next() {
+			//itera prima sugli articoli salvati poi su quelli cancellati
+			if (itSpesa.hasNext()) {
+				return itSpesa.next();
+			} else {
+				return itCancellati.next();
+			}
+		}
+	}
+	
+	@Override
+	public Iterator<Articolo> iterator() {
+		return new ListaIterator();
+	}
+	
+	public boolean cercaArticolo(String prefix) {
+		for (Articolo item : this) {
+			if(item.getNota().startsWith(prefix)) return true;
+		}
+		return false;
+	}
+	
+	public float prezzoTotale() {
+		float totale = 0.0f;
+		for(Articolo item: listaSpesa) {
+			totale += item.getPrezzo();
+		}
+		return totale;
 	}
 }

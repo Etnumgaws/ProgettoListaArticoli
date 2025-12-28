@@ -1,5 +1,7 @@
 package main;
 
+import java.util.Objects;
+
 /**
  * Definisce l'oggetto articolo composto da nota, prezzo e categoria.
  * Ha una costante statica che viene usata come nome di default per
@@ -10,7 +12,7 @@ package main;
 public class Articolo {
 	
 	private String categoria;
-	private float prezzo;
+	private double prezzo;
 	private String nota;
 	
 	private static final String DEFAULT_CATEGORIA = "Non categorizzato";
@@ -24,14 +26,16 @@ public class Articolo {
 		this(DEFAULT_CATEGORIA, 0, nota);
 	}
 	
-	public Articolo(float prezzo, String nota) {
+	public Articolo(double prezzo, String nota) {
 		this(DEFAULT_CATEGORIA, prezzo, nota);
 	}
 	
-	public Articolo(String categoria, float prezzo, String nota) {
+	public Articolo(String categoria, double prezzo, String nota) {
 		this.categoria = categoria;
 		this.prezzo = prezzo;
 		this.nota = nota;
+		//TODO: capire se ha senso mettere GestioneListe.creaArticolo(this);
+		// o farlo nella classe UI
 	}
 
 	public String getCategoria() {
@@ -42,7 +46,7 @@ public class Articolo {
 		this.categoria = categoria;
 	}
 
-	public float getPrezzo() {
+	public double getPrezzo() {
 		return prezzo;
 	}
 
@@ -57,6 +61,26 @@ public class Articolo {
 	public void setNota(String nota) {
 		this.nota = nota;
 	}
+
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(categoria, nota, prezzo);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Articolo other = (Articolo) obj;
+		return Objects.equals(categoria, other.categoria) && Objects.equals(nota, other.nota)
+				&& Double.doubleToLongBits(prezzo) == Double.doubleToLongBits(other.prezzo);
+	}
+	
 	
 	
 }
