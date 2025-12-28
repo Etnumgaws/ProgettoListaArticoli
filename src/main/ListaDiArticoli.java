@@ -3,6 +3,7 @@ package main;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * Definisce l' oggetto ListaDiArticoli che si occupa di mantenere
@@ -14,7 +15,9 @@ import java.util.List;
  */
 public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter, toString e equals
 	//TODO: scrivere javadoc metodi mancanti
-	private static int numeroListeDefault = 1;
+	//TODO: vedere cosa fare protected
+	//TODO: farla private e' pubblica solo per i test
+	public static int numeroListeDefault = 1;
 	
 	private String nome;
 	private List<Articolo> listaSpesa;
@@ -41,19 +44,21 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 	
 	//gestire eccezioni
 	
-	//TODO: controllare che non sia gia presente
 	public int aggiungiArticolo(Articolo a) {
+		if (listaSpesa.contains(a) || listaCancellati.contains(a)) return 0;
 		listaSpesa.add(a);
 		return 1;
 	}
 	
 	public int rimuoviArticolo(Articolo a) {
+		if (!listaSpesa.contains(a)) return 0;
 		listaSpesa.remove(a);
 		listaCancellati.add(a);
 		return 1;
 	}
 
 	public int ripristinaArticolo(Articolo a) {
+		if (!listaCancellati.contains(a)) return 0;
 		listaCancellati.remove(a);
 		listaSpesa.add(a);
 		return 1;
@@ -61,13 +66,13 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 	
 	//TODO: controllare che esista
 	public int eliminaArticolo(Articolo a) {
+		if (!listaCancellati.contains(a)) return 0;
 		listaCancellati.remove(a);
 		return 1;
 	}
 	
-	public int svuotaEliminati() {
+	public void svuotaEliminati() {
 		listaCancellati.clear();
-		return 1;
 	}
 	
 	
@@ -75,6 +80,26 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 		return nome;
 	}
 	
+	public void setNome(String nome) {
+		
+		if (GestioneListe.getListe().containsKey(nome)) {
+	        throw new IllegalArgumentException("Nome già esistente: " + nome);
+	    }
+		
+		if (Objects.equals(this.nome, nome)) return;
+		
+		GestioneListe.getListe().remove(this.nome);
+		GestioneListe.getListe().put(nome, this);
+		this.nome = nome;
+	}
+
+	public List<Articolo> getListaSpesa() {
+		return listaSpesa;
+	}
+	
+	public List<Articolo> getListaCancellati() {
+		return listaCancellati;
+	}
 	
 	//TODO: valutare se usare un iterator solo per listaSpesa e un altro completo
 	// (lista spesa e' quello che implementa iterator()
@@ -128,5 +153,23 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 			totale += item.getPrezzo();
 		}
 		return totale;
+	}
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(listaCancellati, listaSpesa, nome);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		ListaDiArticoli other = (ListaDiArticoli) obj;
+		return Objects.equals(listaCancellati, other.listaCancellati) && Objects.equals(listaSpesa, other.listaSpesa)
+				&& Objects.equals(nome, other.nome);
 	}
 }

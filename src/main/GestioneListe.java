@@ -37,8 +37,7 @@ public class GestioneListe {
 		listeArticoli.put(nome, l);
 	}
 	
-	public static void creaLista() {
-		ListaDiArticoli l = new ListaDiArticoli();
+	public static void creaLista(ListaDiArticoli l) {
 		listeArticoli.put(l.getNome(), l);
 	}
 	
@@ -72,5 +71,9 @@ public class GestioneListe {
 	
 	public static List<Articolo> getArticoli() {
 		return articoli;
+	}
+	
+	public static Map<String, ListaDiArticoli> getListe() {
+		return listeArticoli;
 	}
 }
