@@ -79,19 +79,6 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 	public String getNome() {
 		return nome;
 	}
-	
-	public void setNome(String nome) {
-		
-		if (GestioneListe.getListe().containsKey(nome)) {
-	        throw new IllegalArgumentException("Nome già esistente: " + nome);
-	    }
-		
-		if (Objects.equals(this.nome, nome)) return;
-		
-		GestioneListe.getListe().remove(this.nome);
-		GestioneListe.getListe().put(nome, this);
-		this.nome = nome;
-	}
 
 	public List<Articolo> getListaSpesa() {
 		return listaSpesa;
