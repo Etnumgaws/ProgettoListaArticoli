@@ -157,7 +157,6 @@ class ListaDiArticoliTest {
 		assertEquals(1, l.eliminaArticolo(a));
 		assertEquals(0, l.getListaSpesa().size());
 		assertEquals(0, l.getListaCancellati().size());
-		assertFalse(l.cercaArticolo(a.getNota()));
 		
 		//controllo se e' gestito il caso dove non e' presente in lista cancellati
 		assertEquals(0, l.eliminaArticolo(a));
@@ -189,5 +188,81 @@ class ListaDiArticoliTest {
 		assertEquals(0, l.getListaCancellati().size());
 	}
 	
+	@Test
+	void testCercaArticolo() {
+		
+		Articolo a = new Articolo("Cibo", 1, "Pane");
+		ListaDiArticoli l = new ListaDiArticoli();
+		assertEquals(0, l.getListaCancellati().size());
+		
+		GestioneListe.creaArticolo(a);
+		GestioneListe.creaLista(l);
+		
+		assertEquals(1, l.aggiungiArticolo(a));
+		
+		assertEquals(1, l.cercaArticolo("P").size());
+		assertEquals(1, l.cercaArticolo("Pa").size());
+		assertEquals(0, l.cercaArticolo("G").size());
+		
+		Articolo b = new Articolo("Bevanda", 2, "Peroni");
+		
+		assertEquals(1, l.aggiungiArticolo(b));
+		
+		assertEquals(2, l.cercaArticolo("P").size());
+		assertEquals(1, l.cercaArticolo("Pa").size());
+		assertEquals(0, l.cercaArticolo("G").size());
+		
+	}
 	
+	@Test
+	void testTotale() {
+		
+		Articolo a = new Articolo("Cibo", 1, "Pane");
+		Articolo b = new Articolo("Cibo", 2.1, "Carne");
+		
+		ListaDiArticoli l = new ListaDiArticoli();
+		assertEquals(0, l.getListaCancellati().size());
+		
+		GestioneListe.creaArticolo(a);
+		GestioneListe.creaArticolo(b);
+		GestioneListe.creaLista(l);
+		
+		assertEquals(1, l.aggiungiArticolo(a));
+		assertEquals(1, l.aggiungiArticolo(b));
+		assertEquals(2, l.getListaSpesa().size());
+		
+		assertEquals(3.1, l.prezzoTotale());
+		
+	}
+	
+	@Test
+	void testEquals() {
+		
+		Articolo a = new Articolo("Cibo", 1, "Pane");
+		Articolo b = new Articolo("Cibo", 2.1, "Carne");
+		
+		ListaDiArticoli l = new ListaDiArticoli();
+		ListaDiArticoli l2 = new ListaDiArticoli();
+		assertEquals(0, l.getListaCancellati().size());
+		
+		GestioneListe.creaArticolo(a);
+		GestioneListe.creaArticolo(b);
+		GestioneListe.creaLista(l);
+		GestioneListe.creaLista(l2);
+		
+		l.aggiungiArticolo(a);
+		l2.aggiungiArticolo(a);
+		
+		assertTrue(l.equals(l2));
+		assertFalse(l.equals(""));
+		assertFalse(l.equals(null));
+		
+		l2.aggiungiArticolo(b);
+		
+		assertFalse(l.equals(l2));
+		
+		l.aggiungiArticolo(b);
+		
+		assertTrue(l.equals(l2));
+	}
 }

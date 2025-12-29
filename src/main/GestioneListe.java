@@ -33,16 +33,22 @@ public class GestioneListe {
 	 * @param nome Nome della lista
 	 */
 	public static void creaLista(String nome) {
+		if (listeArticoli.get(nome) != null) 
+			throw new IllegalArgumentException("Lista con questo nome gia presente");
 		ListaDiArticoli l = new ListaDiArticoli(nome);
 		listeArticoli.put(nome, l);
 	}
 	
 	public static void creaLista(ListaDiArticoli l) {
+		if (listeArticoli.get(l.getNome()) != null) 
+			throw new IllegalArgumentException("Lista con questo nome gia presente");
 		listeArticoli.put(l.getNome(), l);
 	}
 	
+	//elimina solo se esiste
 	public static void eliminaLista(String nome) {
-		listeArticoli.remove(nome);
+		if (listeArticoli.containsKey(nome))
+			listeArticoli.remove(nome);
 	}
 	
 	//TODO: valutare se ritornare un int per gestire i vari casi
@@ -54,15 +60,18 @@ public class GestioneListe {
 	}
 	
 	public static void rimuoviArticolo(Articolo a) {
-		articoli.remove(a);
+		if (articoli.contains(a))
+			articoli.remove(a);
 	}
 	
 	public static void creaCategoria(String cat) {
-		categorie.add(cat);
+		if (!categorie.contains(cat))
+			categorie.add(cat);
 	}
 	
 	public static void rimuoviCategoria(String cat) {
-		categorie.remove(cat);
+		if (categorie.contains(cat))
+			categorie.remove(cat);
 	}
 	
 	public static List<String> getCategorie() {

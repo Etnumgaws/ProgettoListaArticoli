@@ -127,15 +127,17 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 		return new ListaIterator();
 	}
 	
-	public boolean cercaArticolo(String prefix) {
+	public List<Articolo> cercaArticolo(String prefix) {
+		List<Articolo> result = new ArrayList<Articolo>();
+		
 		for (Articolo item : this) {
-			if(item.getNota().startsWith(prefix)) return true;
+			if(item.getNota().startsWith(prefix)) result.add(item);
 		}
-		return false;
+		return result;
 	}
 	
-	public float prezzoTotale() {
-		float totale = 0.0f;
+	public double prezzoTotale() {
+		double totale = 0.0;
 		for(Articolo item: listaSpesa) {
 			totale += item.getPrezzo();
 		}
@@ -147,6 +149,8 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 		return Objects.hash(listaCancellati, listaSpesa, nome);
 	}
 
+	//si definisce che una lista di articoli e' uguale a un' altra se
+	//hanno gli stessi elementi in entrambe le liste e il nome non si conta
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
@@ -156,7 +160,6 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 		if (getClass() != obj.getClass())
 			return false;
 		ListaDiArticoli other = (ListaDiArticoli) obj;
-		return Objects.equals(listaCancellati, other.listaCancellati) && Objects.equals(listaSpesa, other.listaSpesa)
-				&& Objects.equals(nome, other.nome);
+		return Objects.equals(listaCancellati, other.listaCancellati) && Objects.equals(listaSpesa, other.listaSpesa);
 	}
 }

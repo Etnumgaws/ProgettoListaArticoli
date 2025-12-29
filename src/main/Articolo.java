@@ -34,8 +34,6 @@ public class Articolo {
 		this.categoria = categoria;
 		this.prezzo = prezzo;
 		this.nota = nota;
-		//TODO: capire se ha senso mettere GestioneListe.creaArticolo(this);
-		// o farlo nella classe UI
 	}
 
 	public String getCategoria() {
