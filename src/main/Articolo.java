@@ -15,7 +15,8 @@ public class Articolo {
 	private double prezzo;
 	private String nota;
 	
-	private static final String DEFAULT_CATEGORIA = "Non categorizzato";
+	public static final String DEFAULT_CATEGORIA = "Non categorizzato";
+	public static final double DEFAULT_PREZZO = 0;
 	
 	//TODO: Considerare di usare un builder per non usare multipli costruttori
 	public Articolo() {
@@ -36,6 +37,11 @@ public class Articolo {
 		this.nota = nota;
 	}
 
+	@Override
+	public String toString() {
+		return "\tNome: " + nota + "\n\tCategoria: " + categoria + "\n\tPrezzo: " + prezzo;
+	}
+
 	public String getCategoria() {
 		return categoria;
 	}
@@ -48,7 +54,7 @@ public class Articolo {
 		return prezzo;
 	}
 
-	public void setPrezzo(float prezzo) {
+	public void setPrezzo(double prezzo) {
 		this.prezzo = prezzo;
 	}
 

@@ -1,6 +1,6 @@
 package main;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 public class GestioneListe {
 
 	private static Map<String, ListaDiArticoli> listeArticoli =
-			new HashMap<String, ListaDiArticoli>(); 
+			new LinkedHashMap<String, ListaDiArticoli>(); 
 	private static List<String> categorie = new ArrayList<String>();
 	private static List<Articolo> articoli = new ArrayList<Articolo>();
 	

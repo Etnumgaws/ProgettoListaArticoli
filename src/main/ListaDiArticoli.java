@@ -28,7 +28,7 @@ public class ListaDiArticoli implements Iterable<Articolo>{ //TODO:setter/getter
 	 * utilizzando un contatore statico
 	 */
 	public ListaDiArticoli() {
-		this(String.format("lista %d", numeroListeDefault++));
+		this(String.format("Lista %d", numeroListeDefault++));
 	}
 	
 	/**
