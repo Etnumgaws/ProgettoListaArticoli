@@ -6,11 +6,26 @@ import java.util.Map;
 
 import jbook.util.Input;
 
+/**
+ * Classe per l'interfaccia a linea di comando.
+ * I metodi privati non sono documentati perche' non espongono API
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class CLI {
 
+	/**
+	 * Mappa per associare un id a un oggetto ListaDiArticoli usata internamente
+	 */
 	private static Map<Integer, ListaDiArticoli> idMap = new LinkedHashMap<Integer, ListaDiArticoli>();
+	/**
+	 * Mappa per associare un id a un oggetto Articolo usata internamente
+	 */
 	private static Map<Integer, Articolo> articoliIdMap = new LinkedHashMap<Integer, Articolo>();
 
+	/**
+	 * Metodo per avviare l'interfaccia
+	 */
 	public static void avvia() {
 		while (true) {
 			mostraListe();
@@ -187,7 +202,7 @@ public class CLI {
 
 		Articolo a = new Articolo(categoria, prezzo, nota);
 		GestioneListe.creaArticolo(a);
-		lista.getListaSpesa().add(a);
+		lista.aggiungiArticolo(a);
 
 	}
 

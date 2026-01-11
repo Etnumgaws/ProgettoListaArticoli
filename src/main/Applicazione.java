@@ -2,12 +2,20 @@ package main;
 
 import jbook.util.Input;
 
+/**
+ * Classe main da cui parte l'applicazione.
+ * Viene usata per scegliere quale tipo di interfaccia
+ * usare e per avviarla
+ */
 public class Applicazione {
 
+	/**
+	 * Fa scegliere all'utente quale interfaccia usare e la avvia
+	 */
 	public static void main(String[] args) {
 		
 		while (true) {
-			System.out.println("Vuoi usare l' intefaccia da riga di comando CLI o "
+			System.out.println("Vuoi usare l' interfaccia da riga di comando CLI o "
 					+ "l' interfaccia grafica GUI?\n");
 			
 			System.out.println("1 - CLI");
