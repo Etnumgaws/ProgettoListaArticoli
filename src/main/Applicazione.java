@@ -1,5 +1,6 @@
 package main;
 
+import gui.GUI;
 import jbook.util.Input;
 
 /**
@@ -30,7 +31,7 @@ public class Applicazione {
 						CLI.avvia();
 						return;
 					case 2:
-						//TODO: GUI
+						avviaGUI();
 						return;
 					default:
 						System.out.println("Inserire 1 o 2");
@@ -41,6 +42,10 @@ public class Applicazione {
 			}
 		}
 		
+	}
+	
+	public static void avviaGUI() {
+		new GUI();
 	}
 
 }
