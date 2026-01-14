@@ -55,7 +55,7 @@ public class Articolo {
 	 */
 	@Override
 	public String toString() {
-		return "\tNome: " + nota + "\n\tCategoria: " + categoria + "\n\tPrezzo: " + prezzo;
+		return "\t Nome: " + nota + "\n\t Categoria: " + categoria + "\n\t Prezzo: " + prezzo;
 	}
 
 	public String getCategoria() {
