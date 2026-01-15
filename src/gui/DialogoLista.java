@@ -5,6 +5,11 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
+/**
+ * Pannello di dialogo per input per liste
+ * 
+ * #@author Robert Andrei Munteanu
+ */
 public class DialogoLista {
 
 	private JTextField nome;

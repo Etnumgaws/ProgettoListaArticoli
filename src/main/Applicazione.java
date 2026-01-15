@@ -7,6 +7,8 @@ import jbook.util.Input;
  * Classe main da cui parte l'applicazione.
  * Viene usata per scegliere quale tipo di interfaccia
  * usare e per avviarla
+ * 
+ * @author Robert Andrei Munteanu
  */
 public class Applicazione {
 

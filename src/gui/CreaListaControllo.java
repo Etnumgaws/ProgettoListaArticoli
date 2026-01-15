@@ -10,6 +10,11 @@ import javax.swing.JPanel;
 import main.GestioneListe;
 import main.ListaDiArticoli;
 
+/**
+ * EventListener per la creazione di liste
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class CreaListaControllo implements ActionListener{
 
 	private ShowListePanel panel;

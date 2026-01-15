@@ -6,6 +6,9 @@ import java.awt.Font;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+/**
+ * Pannello che da un nome alla pagina e mostra il pannello liste
+ */
 public class ListePanel extends JPanel {
 	
 	public ListePanel() {

@@ -5,6 +5,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+/**
+ * Pannello di dialogo per input per articoli
+ * 
+ * #@author Robert Andrei Munteanu
+ */
 public class DialogoArticolo {
 
 	private JTextField nome, prezzo, categoria;

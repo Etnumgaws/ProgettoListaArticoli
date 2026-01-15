@@ -14,6 +14,11 @@ import javax.swing.JPanel;
 import main.GestioneListe;
 import main.ListaDiArticoli;
 
+/**
+ * Pannello che mostra una lista e i suoi bottoni per eseguirci operazioni
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class ListaPanel extends JPanel {
 
 	ShowListePanel panel;

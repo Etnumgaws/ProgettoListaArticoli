@@ -7,6 +7,11 @@ import javax.swing.JPanel;
 import main.GestioneListe;
 import main.ListaDiArticoli;
 
+/**
+ * Pannello che mostra tutte le liste
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class ShowListePanel extends JPanel {
 
 	public ShowListePanel() {

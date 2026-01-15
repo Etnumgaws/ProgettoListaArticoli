@@ -21,7 +21,7 @@ public class ListaDiArticoli implements Iterable<Articolo> {
 	 * Variabile statica che viene usata nel caso venga creata una
 	 * lista senza specificare un nome
 	 */
-	private static int numeroListeDefault = 1;
+	public static int numeroListeDefault = 1;
 	
 	private String nome;
 	private List<Articolo> listaSpesa;

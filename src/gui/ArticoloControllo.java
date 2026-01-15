@@ -11,6 +11,11 @@ import main.Articolo;
 import main.GestioneListe;
 import main.ListaDiArticoli;
 
+/**
+ * EventListener per le operazioni su articoli.
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class ArticoloControllo implements ActionListener{
 	
 	private ArticoliPanel panel;

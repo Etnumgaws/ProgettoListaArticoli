@@ -11,6 +11,11 @@ import javax.swing.JPanel;
 import main.Articolo;
 import main.ListaDiArticoli;
 
+/**
+ * Pannello che mostra tutti gli articoli in una lista con un bottone per aggiungerne altri
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class ArticoliPanel extends JPanel {
 
 	public ArticoliPanel(ListaDiArticoli lista) {
@@ -43,6 +48,13 @@ public class ArticoliPanel extends JPanel {
 	public void updateView(ListaDiArticoli lista) {
 		removeAll();
 		
+		ArticoloControllo controllo = new ArticoloControllo(this, lista, null);
+		
+		JButton aggiungiButton = new JButton("Aggiungi Articolo");
+		aggiungiButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+		aggiungiButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, aggiungiButton.getPreferredSize().height));
+		aggiungiButton.addActionListener(controllo);
+		add(aggiungiButton);
 		JLabel spesaLabel = new JLabel("Salvati");
 		spesaLabel.setFont(getFont().deriveFont(16f));
 		add(spesaLabel);

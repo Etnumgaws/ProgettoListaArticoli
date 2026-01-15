@@ -10,6 +10,11 @@ import javax.swing.JPanel;
 import main.Articolo;
 import main.ListaDiArticoli;
 
+/**
+ * Panello che mostra un articolo e i bottoni per eseguirci operazioni
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class ArticoloPanel extends JPanel {
 
 	public ArticoloPanel(ArticoliPanel panel, Articolo a, boolean eliminato, ListaDiArticoli lista) {

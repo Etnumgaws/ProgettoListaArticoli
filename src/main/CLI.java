@@ -8,7 +8,6 @@ import jbook.util.Input;
 
 /**
  * Classe per l'interfaccia a linea di comando.
- * I metodi privati non sono documentati perche' non espongono API
  * 
  * @author Robert Andrei Munteanu
  */
@@ -32,6 +31,11 @@ public class CLI {
 		}
 	}
 
+	/**
+	 * Stampa tutte le liste in GestioneListe e mostra le operazioni possibili
+	 * Resetta la map e riassocia i numeri alle mappe 
+	 * Loop di selezione operazione via numero in riga di comando
+	 */
 	private static void mostraListe() {
 
 		idMap.clear();
@@ -73,25 +77,35 @@ public class CLI {
 		}
 	}
 
+	/**
+	 * Chiede in input il nome da inserire e costruisce la lista
+	 */
 	private static void creaLista() {
 
-		System.out.println("Inserisci il nome della lista o premi INVIO per un nome" + " di default");
-		String nome = Input.readString();
-
-		try {
-			if (nome.equals(""))
-				GestioneListe.creaLista(new ListaDiArticoli());
-			else {
-				GestioneListe.creaLista(nome);
+		while(true) {
+			System.out.println("Inserisci il nome della lista o premi INVIO per un nome" + " di default");
+			try {
+				String nome = Input.readString();
+				if (nome.equals("")) {
+					GestioneListe.creaLista(new ListaDiArticoli());
+					System.out.println("Lista creata");
+					return;
+				}
+				else {
+					GestioneListe.creaLista(nome);
+					System.out.println("Lista creata");
+					return;
+				}
+			} catch (IllegalArgumentException e) {
+				System.out.println(e.getMessage());
 			}
-		} catch (IllegalArgumentException e) {
-			System.out.println(e.getMessage());
-			creaLista();
 		}
-
-		System.out.println("Lista creata\n");
 	}
 
+	/**
+	 * Visualizza articoli di una lista
+	 * @param id id della lista nella mappa
+	 */
 	private static void apriLista(int id) {
 
 		while (true) {
@@ -154,6 +168,11 @@ public class CLI {
 
 	}
 
+	
+	/**
+	 * Crea un articolo e lo aggiunge alla lista
+	 * @param lista lista in cui viene aggiunto il nuovo articolo
+	 */
 	private static void creaArticolo(ListaDiArticoli lista) {
 
 		boolean flag = true;
@@ -206,6 +225,11 @@ public class CLI {
 
 	}
 
+	/**
+	 * Permette di scegliere operazioni di modifica su un articolo
+	 * @param listaId id della lista in cui si trova l'articolo
+	 * @param id id dell'articolo da modificare
+	 */
 	private static void modificaArticolo(int listaId, int id) {
 
 		boolean flagEliminato = false;
@@ -275,6 +299,7 @@ public class CLI {
 	private static void eliminaDefinitivamente(int listaId, int id) {
 		idMap.get(listaId).eliminaArticolo(articoliIdMap.get(id));
 	}
+	
 	private static void cambiaNome(int listaId, int id, boolean eliminato) {
 		
 		ListaDiArticoli lista = idMap.get(listaId);

@@ -3,6 +3,11 @@ package gui;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+/**
+ * Frame base della GUI
+ * 
+ * @author Robert Andrei Munteanu
+ */
 public class GUI extends JFrame {
 
 	public GUI() {
