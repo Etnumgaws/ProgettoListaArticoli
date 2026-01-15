@@ -11,13 +11,18 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import main.GestioneListe;
 import main.ListaDiArticoli;
 
 public class ListaPanel extends JPanel {
 
-	public ListaPanel(ListaDiArticoli lista) {
+	ShowListePanel panel;
+	
+	public ListaPanel(ShowListePanel panel, ListaDiArticoli lista) {
+		this.panel = panel;
 		setLayout(new GridBagLayout());
 		setBorder(BorderFactory.createLineBorder(Color.BLACK, 3));
+		
 		GridBagConstraints c = new GridBagConstraints();
 		c.insets = new Insets(10, 10, 10, 10);
 		
@@ -26,18 +31,26 @@ public class ListaPanel extends JPanel {
 		c.gridx = 0;
 		c.gridy = 0;
 		add(nomeLista, c);
+		
 		JButton apriButton = new JButton("Apri");
+		
 		apriButton.addActionListener(e -> {
 			JFrame dettagliLista = new JFrame(lista.getNome());
-			dettagliLista.add(new ArticoliPanel(lista));
-			dettagliLista.setSize(500, 500);
+			dettagliLista.setContentPane(new ArticoliPanel(lista));
+			dettagliLista.setSize(700, 500);
 		    dettagliLista.setLocationRelativeTo(null);
 		    dettagliLista.setVisible(true);
 		});
+		
 		c.gridx = 0;
 		c.gridy = 1;
 		add(apriButton, c);
+		
 		JButton eliminaButton = new JButton("Elimina");
+		eliminaButton.addActionListener(e -> {
+			GestioneListe.eliminaLista(lista.getNome());
+			panel.updateView();
+		});
 		c.gridx = 0;
 		c.gridy = 2;
 		add(eliminaButton, c);

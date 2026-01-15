@@ -7,13 +7,18 @@ import javax.swing.JPanel;
 
 public class OperazioniListePanel extends JPanel {
 	
+	
 	public OperazioniListePanel() {
 		setLayout(new BorderLayout());
 		
+		ShowListePanel showListePanel = new ShowListePanel(); 
 		JButton creaListaButton = new JButton("+ Crea Lista");
+		
+		CreaListaControllo controllo = new CreaListaControllo(showListePanel);
+		
+		creaListaButton.addActionListener(controllo);
 		creaListaButton.setSize(80, 50);
 		
-		JPanel showListePanel = new ShowListePanel(); 
 		
 		add(creaListaButton, BorderLayout.NORTH);
 		add(showListePanel, BorderLayout.CENTER);

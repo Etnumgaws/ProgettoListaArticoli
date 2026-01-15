@@ -59,11 +59,11 @@ public class CLI {
 					flag = false;
 					creaLista();
 				} else {
-					if (Integer.parseInt(scelta) > 0 && Integer.parseInt(scelta) <= i) {
+					if (Integer.parseInt(scelta) > 0 && Integer.parseInt(scelta) < i) {
 						flag = false;
 						apriLista(Integer.parseInt(scelta));
 					} else {
-						System.out.println("Inserire un numero da 0 a " + i + " o premere INVIO");
+						System.out.println("Inserire un numero da 0 a " + (i-1) + " o premere INVIO");
 					}
 				}
 
@@ -137,11 +137,11 @@ public class CLI {
 						flag = false;
 						creaArticolo(lista);
 					} else {
-						if (Integer.parseInt(scelta) > 0 && Integer.parseInt(scelta) <= i) {
+						if (Integer.parseInt(scelta) > 0 && Integer.parseInt(scelta) < i) {
 							flag = false;
 							modificaArticolo(id, Integer.parseInt(scelta));
 						} else {
-							System.out.println("Inserire un numero da 0 a " + i + " o premere INVIO");
+							System.out.println("Inserire un numero da 0 a " + (i-1) + " o premere INVIO");
 						}
 					}
 

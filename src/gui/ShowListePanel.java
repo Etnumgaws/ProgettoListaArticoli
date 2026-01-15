@@ -13,9 +13,19 @@ public class ShowListePanel extends JPanel {
 		setLayout(new FlowLayout());
 		
 		for (ListaDiArticoli lista: GestioneListe.getListe().values()) {
-			JPanel listaPanel = new ListaPanel(lista);
+			JPanel listaPanel = new ListaPanel(this, lista);
 			add(listaPanel);
 		}
 	}
 	
+	public void updateView() {
+		removeAll();
+		
+		for (ListaDiArticoli lista: GestioneListe.getListe().values()) {
+			JPanel listaPanel = new ListaPanel(this, lista);
+			add(listaPanel);
+		}
+		revalidate();
+		repaint();
+	}
 }

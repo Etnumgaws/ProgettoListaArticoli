@@ -31,7 +31,6 @@ public class Applicazione {
 						CLI.avvia();
 						return;
 					case 2:
-						test();
 						avviaGUI();
 						return;
 					default:
@@ -45,21 +44,7 @@ public class Applicazione {
 		
 	}
 	
-	public static void test() {
-		ListaDiArticoli l = new ListaDiArticoli("Lista spesa");
-		Articolo a = new Articolo("Testa", 12, "Cibo");
-		l.aggiungiArticolo(a);
-		l.aggiungiArticolo(new Articolo("Naso", 2, "Acqua"));
-		l.rimuoviArticolo(a);
-		ListaDiArticoli l2 = new ListaDiArticoli();
-		ListaDiArticoli l3 = new ListaDiArticoli();
-		GestioneListe.creaLista(l);
-		GestioneListe.creaLista(l2);
-		GestioneListe.creaLista(l3);
-	}
-	
-	public static void avviaGUI() {
+	private static void avviaGUI() {
 		new GUI();
 	}
-
 }
