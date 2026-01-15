@@ -39,6 +39,7 @@ public class DialogoArticolo {
 		if(result == JOptionPane.OK_OPTION) {
 			res[0] = nome.getText();
 			res[1] = prezzo.getText();
+			System.out.println(res[1]);
 			res[2] = categoria.getText();
 			return res;
 		} else {

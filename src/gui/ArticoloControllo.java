@@ -35,6 +35,7 @@ public class ArticoloControllo implements ActionListener{
 		if(source.getText().equals("Modifica")) {
 			String inputs[] = new DialogoArticolo().getInputs();
 			
+			System.out.println(inputs[1]);
 			String nome;
 			double prezzo = 0;
 			String categoria;
@@ -57,7 +58,7 @@ public class ArticoloControllo implements ActionListener{
 				prezzo = Articolo.DEFAULT_PREZZO;
 			} else {
 				try {
-					Double.parseDouble(inputs[1]);
+					prezzo = Double.parseDouble(inputs[1]);
 				} catch (NumberFormatException ex) {
 					JFrame alert = new JFrame();
 					alert.setBounds(300, 300, 300, 100);
@@ -96,7 +97,7 @@ public class ArticoloControllo implements ActionListener{
 			String inputs[] = new DialogoArticolo().getInputs();
 			
 			String nome;
-			double prezzo = 0;
+			double prezzo;
 			String categoria;
 			
 			if (inputs == null) return;
@@ -117,7 +118,7 @@ public class ArticoloControllo implements ActionListener{
 				prezzo = Articolo.DEFAULT_PREZZO;
 			} else {
 				try {
-					Double.parseDouble(inputs[1]);
+					prezzo = Double.parseDouble(inputs[1]);
 				} catch (NumberFormatException ex) {
 					JFrame alert = new JFrame();
 					alert.setBounds(300, 300, 300, 100);
