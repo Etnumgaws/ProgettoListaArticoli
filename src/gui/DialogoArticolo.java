@@ -5,6 +5,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
 
+import main.Articolo;
+
 /**
  * Pannello di dialogo per input per articoli
  * 
@@ -14,11 +16,13 @@ public class DialogoArticolo {
 
 	private JTextField nome, prezzo, categoria;
 	private JComponent[] inputs;
+	private Articolo a;
 	
-	public DialogoArticolo() {
+	public DialogoArticolo(Articolo a) {
 		this.nome = new JTextField(20);
 		this.prezzo = new JTextField(20);
 		this.categoria = new JTextField(20);
+		this.a = a;
 		nome.setText("");
 		prezzo.setText("");
 		categoria.setText("");
@@ -30,7 +34,12 @@ public class DialogoArticolo {
 				};
 	}
 	
-	public String[] getInputs() {
+	public String[] getInputs(boolean modifica) {
+		if (modifica) {
+			nome.setText(a.getNota());
+			prezzo.setText(Double.toString(a.getPrezzo()));
+			categoria.setText(a.getCategoria());
+		}
 		String res[] = new String[3];
 		
 		int result = JOptionPane.showConfirmDialog(
@@ -39,7 +48,6 @@ public class DialogoArticolo {
 		if(result == JOptionPane.OK_OPTION) {
 			res[0] = nome.getText();
 			res[1] = prezzo.getText();
-			System.out.println(res[1]);
 			res[2] = categoria.getText();
 			return res;
 		} else {

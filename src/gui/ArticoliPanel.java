@@ -23,7 +23,7 @@ public class ArticoliPanel extends JPanel {
 		
 		ArticoloControllo controllo = new ArticoloControllo(this, lista, null);
 		
-		JButton aggiungiButton = new JButton("Aggiungi Articolo");
+		JButton aggiungiButton = new JButton("+ Aggiungi Articolo");
 		aggiungiButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 		aggiungiButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, aggiungiButton.getPreferredSize().height));
 		aggiungiButton.addActionListener(controllo);
@@ -50,7 +50,7 @@ public class ArticoliPanel extends JPanel {
 		
 		ArticoloControllo controllo = new ArticoloControllo(this, lista, null);
 		
-		JButton aggiungiButton = new JButton("Aggiungi Articolo");
+		JButton aggiungiButton = new JButton("+ Aggiungi Articolo");
 		aggiungiButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 		aggiungiButton.setMaximumSize(new Dimension(Integer.MAX_VALUE, aggiungiButton.getPreferredSize().height));
 		aggiungiButton.addActionListener(controllo);
